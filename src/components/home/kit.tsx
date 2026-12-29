@@ -245,14 +245,15 @@ export function ScrollPercent() {
 /* ---------------- section number rail ---------------- */
 
 const RAIL_SECTIONS = [
-  { id: "hero", numeral: "۰۱" },
-  { id: "intro", numeral: "۰۲" },
-  { id: "applications", numeral: "۰۳" },
-  { id: "families", numeral: "۰۴" },
-  { id: "mechanism", numeral: "۰۵" },
-  { id: "drive-system", numeral: "۰۶" },
-  { id: "gallery", numeral: "۰۷" },
-  { id: "choose", numeral: "۰۸" },
+  { id: "hero", label: "شروع" },
+  { id: "device", label: "دستگاه" },
+  { id: "intro", label: "آشنایی" },
+  { id: "applications", label: "کاربردها" },
+  { id: "families", label: "انواع فری‌ویل" },
+  { id: "mechanism", label: "سازوکار" },
+  { id: "drive-system", label: "سیستم انتقال" },
+  { id: "gallery", label: "گالری" },
+  { id: "choose", label: "انتخاب مدل" },
 ];
 
 export function SectionRail() {
@@ -264,35 +265,38 @@ export function SectionRail() {
     );
     if (!targets.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const index = targets.indexOf(entry.target as HTMLElement);
-            if (index >= 0) setActive(index);
-          }
-        }
-      },
-      { rootMargin: "-42% 0px -52% 0px", threshold: 0 },
-    );
-    for (const target of targets) observer.observe(target);
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.45;
+      let index = 0;
+      targets.forEach((element, i) => {
+        if (element.getBoundingClientRect().top <= line) index = i;
+      });
+      setActive(index);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
-    <ol className="fw-rail" aria-hidden="true">
+    <nav className="fw-rail" aria-label="بخش‌های صفحه">
       {RAIL_SECTIONS.map((item, index) => (
-        <li
-          key={item.id}
-          className={index === active ? "fw-rail-item is-active" : "fw-rail-item"}
-        >
-          <span className="fw-rail-num" dir="ltr">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span className="fw-rail-dot" />
-        </li>
+        <a key={item.id} href={`#${item.id}`} aria-label={item.label}
+          aria-current={index === active ? "location" : undefined}>
+          <span>{item.label}</span>
+        </a>
       ))}
-    </ol>
+    </nav>
   );
 }
 

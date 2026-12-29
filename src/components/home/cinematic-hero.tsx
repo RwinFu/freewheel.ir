@@ -134,15 +134,15 @@ export function CinematicHero() {
 
         <p className="cinema-hero-dek">
           <WordReveal
-            text="فری‌ویل بدون برق و فرمان، به‌محض برگشت بار دو شفت را به هم قفل می‌کند. اینجا سازوکار، کاربردها و مدل‌هایش را ساده و دقیق ببین."
+            text="فری‌ویل در یک جهت آزاد می‌چرخد و در جهت مخالف درگیر می‌شود. در نمای تعاملی، محل نصب آن را روی نوار نقاله ببینید."
             mode="enter"
             stagger={0.02}
           />
         </p>
 
         <div className="cinema-hero-actions">
-          <Link href="/#intro" className="cinema-btn cinema-btn-ghost">
-            ورود به داستان
+          <Link href="#device" className="cinema-btn cinema-btn-ghost">
+            نمای تعاملی دستگاه
           </Link>
           <Link href="/ringspann" className="cinema-btn cinema-btn-ghost">
             کاتالوگ مدل‌ها
@@ -159,15 +159,11 @@ export function CinematicHero() {
         </div>
       </div>
 
-      {/* نوار پایین: شماره‌ی بخش‌ها */}
-      <div className="cinema-hero-foot" aria-hidden="true">
-        <span className="cinema-hero-scroll">
-          <span className="cinema-hero-scroll-mark">↓</span>
-          اسکرول کن
-        </span>
-        <span className="cinema-hero-index" dir="ltr">
-          01 <i /> 02 <i /> 03 <i /> 04 <i /> 05
-        </span>
+      <div className="cinema-hero-foot">
+        <a href="#device" className="cinema-hero-scroll">
+          <span className="cinema-hero-scroll-mark" aria-hidden="true">↓</span>
+          بررسی مسیر انتقال قدرت
+        </a>
       </div>
     </section>
   );

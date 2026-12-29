@@ -1,247 +1,94 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
+import { ArrowUpLeft, Box, Boxes, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
 
-import { prefersReducedMotion } from "@/components/motion";
-import { WordReveal } from "@/components/home/kit";
-import {
-  CALLOUTS,
-  DEVICE,
-  DEVICE_EXPLODED,
-  PART_CUTOUT,
-  type Callout,
-} from "@/content/device-media";
+import { CALLOUTS, DEVICE, DEVICE_EXPLODED } from "@/content/device-media";
 
-gsap.registerPlugin(ScrollTrigger);
+const views = [
+  { image: DEVICE_EXPLODED, point: "atExploded", icon: Boxes },
+  { image: DEVICE, point: "at", icon: Box },
+] as const;
 
-type View = "assembled" | "exploded";
+const number = (index: number) => String(index + 1).padStart(2, "0");
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/**
- * یک تصویر + شماره‌ی قطعه‌های خودش.
- * مختصات درصدی از قاب همان تصویر است، پس شماره دقیقاً روی قطعه می‌نشیند.
- */
-function DeviceArt({
-  view,
-  active,
-  calloutField,
-  hovered,
-}: {
-  view: View;
-  active: boolean;
-  calloutField: "at" | "atExploded";
-  hovered: string | null;
-}) {
-  const cut = view === "assembled" ? DEVICE : DEVICE_EXPLODED;
-
-  return (
-    <div
-      className={`device-art is-${view}`}
-      style={{ aspectRatio: `${cut.width} / ${cut.height}` }}
-      aria-hidden={!active}
-    >
-      <Image
-        src={cut.src}
-        alt={cut.alt}
-        width={cut.width}
-        height={cut.height}
-        sizes="(min-width: 1240px) 1180px, 94vw"
-        className="device-art-img"
-        priority={false}
-      />
-      <ol className="device-calls">
-        {CALLOUTS.map((call: Callout, index) => (
-          <li
-            key={call.key}
-            className={[
-              "device-call",
-              call.hero ? "is-hero" : "",
-              hovered === call.key ? "is-active" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            style={{ left: `${call[calloutField].x}%`, top: `${call[calloutField].y}%` }}
-          >
-            <span className="device-call-mark" aria-hidden="true">
-              {pad(index + 1)}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-/**
- * صحنه‌ی «دستگاه» — فری‌ویل را در جایی که واقعاً کار می‌کند نشان می‌دهد.
- *
- * دستگاه بی‌پس‌زمینه روی صحنه‌ی فنی شناور است و با اسکرول از هم باز می‌شود.
- * شماره‌ی قطعه‌ها روی تصویر است و فهرستشان کنار آن؛ با نگه‌داشتن نشانگر روی
- * هر ردیف، همان شماره روی تصویر روشن می‌شود. دکمه‌ها هم برای لمس و کیبورد.
- */
 export function DeviceStage() {
-  const rootRef = useRef<HTMLElement | null>(null);
-  const [view, setView] = useState<View>("assembled");
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [pinned, setPinned] = useState(false);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    // با کاهش حرکت، هیچ اسکرول‌تریگری ساخته نمی‌شود؛ دستگاه همان نمای کامل
-    // می‌ماند و دکمه‌ها (بدون ترنزیشن، طبق مدیای کوئری) نما را عوض می‌کنند.
-    if (prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-device-copy] > *",
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.08,
-          ease: "power2.out",
-          scrollTrigger: { trigger: root, start: "top 78%", end: "top 42%", scrub: 0.5 },
-        },
-      );
-
-      gsap.fromTo(
-        "[data-device-plate]",
-        { y: 46, opacity: 0.2 },
-        {
-          y: 0,
-          opacity: 1,
-          ease: "power2.out",
-          scrollTrigger: { trigger: root, start: "top 84%", end: "top 48%", scrub: 0.6 },
-        },
-      );
-
-      // قطعه‌های شناور با عمق‌های مختلف
-      gsap.utils.toArray<HTMLElement>("[data-float-part]").forEach((part, index) => {
-        gsap.fromTo(
-          part,
-          { yPercent: 10 + index * 4 },
-          {
-            yPercent: -14 - index * 5,
-            ease: "none",
-            scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.9 },
-          },
-        );
-      });
-    }, root);
-
-    // ورود به صحنه = بازشدن دستگاه؛ برگشت = بسته شدن
-    const trigger = ScrollTrigger.create({
-      trigger: root,
-      start: "top 45%",
-      end: "bottom 72%",
-      onToggle: (self) => setView(self.isActive ? "exploded" : "assembled"),
-    });
-
-    return () => {
-      trigger.kill();
-      ctx.revert();
-    };
-  }, []);
+  const [view, setView] = useState(0);
+  const [selected, setSelected] = useState(() => CALLOUTS.findIndex(part => part.hero));
+  const { image, point } = views[view];
+  const current = CALLOUTS[selected];
+  const step = (delta: number) =>
+    setSelected(index => (index + delta + CALLOUTS.length) % CALLOUTS.length);
 
   return (
-    <section id="device" ref={rootRef} className="device-section" aria-labelledby="device-title">
-      <div className="device-stage">
-        {/* شبکه‌ی نقشه‌کشی و هاله — زمینه‌ای که قطعه‌ها رویش شناورند */}
-        <div className="device-grid" aria-hidden="true" />
-        <div className="device-glow" aria-hidden="true" />
-        <div className="device-floor" aria-hidden="true" />
-
-        {/* قطعه‌های تک، شناور در حاشیه‌ها */}
-        <figure className="device-float device-float-a" data-float-part aria-hidden="true">
-          <Image src={PART_CUTOUT.sprag.src} alt="" width={PART_CUTOUT.sprag.width} height={PART_CUTOUT.sprag.height} className="device-float-img" />
-        </figure>
-        <figure className="device-float device-float-b" data-float-part aria-hidden="true">
-          <Image src={PART_CUTOUT.roller.src} alt="" width={PART_CUTOUT.roller.width} height={PART_CUTOUT.roller.height} className="device-float-img" />
-        </figure>
-        <figure className="device-float device-float-c" data-float-part aria-hidden="true">
-          <Image src={PART_CUTOUT.backstop.src} alt="" width={PART_CUTOUT.backstop.width} height={PART_CUTOUT.backstop.height} className="device-float-img" />
-        </figure>
-
-        <div className="device-inner">
-          <div className="device-head" data-device-copy>
-            <p className="statement-eyebrow">
-              <span className="statement-eyebrow-rule" aria-hidden="true" />
-              در دلِ دستگاه
-            </p>
-            <h2 id="device-title" className="device-title">
-              <WordReveal text="فری‌ویل کجای این دستگاه می‌نشیند؟" mode="scroll" variant="dim" />
-            </h2>
-            <p className="device-sub">
-              یک ایستگاه درایو نوار نقاله: موتور، کوپلینگ، گیربکس و بعد آن قطعه‌ی کوچک روی
-              شفت. اسکرول کن تا دستگاه باز شود و جایش را ببینی.
-            </p>
+    <section id="device" className="device-section" aria-labelledby="device-title">
+      <div className="device-inner">
+        <div className="device-head">
+          <div>
+            <p className="device-kicker">مسیر انتقال قدرت در نوار نقاله</p>
+            <h2 id="device-title">فری‌ویل کجا قرار می‌گیرد؟</h2>
           </div>
-
-          {/* فهرست قطعه‌ها — شماره‌ها با تصویر یکی‌اند */}
-          <ul className="device-rail" aria-label="قطعه‌های دستگاه به ترتیب توان">
-            {CALLOUTS.map((call: Callout, index) => (
-              <li key={call.key} className={call.hero ? "device-rail-row is-hero" : "device-rail-row"}>
-                <button
-                  type="button"
-                  className="device-rail-btn"
-                  onMouseEnter={() => setHovered(call.key)}
-                  onMouseLeave={() => setHovered((h) => (h === call.key ? null : h))}
-                  onFocus={() => setHovered(call.key)}
-                  onBlur={() => setHovered((h) => (h === call.key ? null : h))}
-                >
-                  <span className="device-rail-index" aria-hidden="true">
-                    {pad(index + 1)}
-                  </span>
-                  <span className="device-rail-text">
-                    <span className="device-rail-label">{call.label}</span>
-                    <span className="device-rail-note">{call.note}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          <div className="device-canvas" data-device-plate data-view={view}>
-            <DeviceArt view="assembled" active={view === "assembled"} calloutField="at" hovered={hovered} />
-            <DeviceArt view="exploded" active={view === "exploded"} calloutField="atExploded" hovered={hovered} />
-          </div>
-
-          <div className="device-foot">
-            <div className="device-toggle" role="tablist" aria-label="نمای دستگاه">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "assembled"}
-                className={view === "assembled" ? "device-tab is-active" : "device-tab"}
-                onClick={() => {
-                  setView("assembled");
-                  setPinned(true);
-                }}
-              >
-                دستگاه کامل
+          <div className="device-switch" role="group" aria-label="نمای دستگاه">
+            {views.map(({ image: item, icon: Icon }, index) => (
+              <button type="button" key={item.src} aria-pressed={view === index}
+                onClick={() => setView(index)}>
+                <Icon size={18} aria-hidden="true" />{item.label}
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "exploded"}
-                className={view === "exploded" ? "device-tab is-active" : "device-tab"}
-                onClick={() => {
-                  setView("exploded");
-                  setPinned(true);
-                }}
-              >
-                نمای بازشده
+            ))}
+          </div>
+        </div>
+
+        <div className="device-panel">
+          <div className="device-stage">
+            <div className="device-art">
+              <Image key={image.src} src={image.src} alt={image.alt}
+                width={image.width} height={image.height}
+                sizes="(min-width: 1280px) 1120px, 94vw" />
+              <div className="device-points" role="group" aria-label="انتخاب قطعه از روی تصویر">
+                {CALLOUTS.map((part, index) => {
+                  const { x, y } = part[point];
+                  return (
+                    <div className="device-point" key={part.key}
+                      style={{ left: (10 + index * 20) + "%" }}
+                      data-active={index === selected}>
+                      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d={`M50 0 V8 L${50 + x - (10 + index * 20)} ${y - 10} v10`}
+                          vectorEffect="non-scaling-stroke" />
+                      </svg>
+                      <i aria-hidden="true" style={{
+                        left: 50 + x - (10 + index * 20) + "%", top: y + "%",
+                      }} />
+                      <button type="button" onClick={() => setSelected(index)}
+                        aria-pressed={index === selected} aria-controls="device-detail"
+                        aria-label={number(index) + " " + part.label}>
+                        <span dir="ltr">{number(index)}</span>
+                        <strong>{part.label}</strong>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+          <div className="device-detail" id="device-detail">
+            <div className="device-controls" dir="ltr">
+              <button type="button" aria-label="قطعه قبلی" onClick={() => step(-1)}>
+                <ChevronLeft aria-hidden="true" />
+              </button>
+              <span>{number(selected)} / {number(CALLOUTS.length - 1)}</span>
+              <button type="button" aria-label="قطعه بعدی" onClick={() => step(1)}>
+                <ChevronRight aria-hidden="true" />
               </button>
             </div>
-            <p className="device-foot-note">
-              قطعه‌های شناور، عکس واقعی خودِ محصول‌اند؛ پس‌زمینه‌شان حذف شده
-              {pinned ? " و روی همین صحنه نشسته‌اند." : " تا روی هر صحنه‌ای بنشینند."}
-            </p>
+            <div className="device-info" aria-live="polite" aria-atomic="true">
+              <h3>{current.label}</h3>
+              <p>{current.note}</p>
+            </div>
+            <Link href="/applications/conveyor">
+              فری‌ویل در نوار نقاله <ArrowUpLeft size={17} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>
