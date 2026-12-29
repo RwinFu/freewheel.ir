@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MoveUpLeft } from "lucide-react";
@@ -7,12 +8,12 @@ import { BuyNote, Callout, Panel, RobotNote, SectionHeading, StatBlock } from "@
 import { CONTACT, SHOPS } from "@/content/site";
 import { PageTransition } from "@/components/page-transition";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "درباره ما",
   description:
     "freewheel.ir بخش فنی کار ما در حوزه‌ی فری‌ویل و قطعات انتقال قدرت است؛ خرید در bearingonline.ir و پروژه‌های نوار نقاله در persiarobot.ir انجام می‌شود.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const NOTES = [
   {

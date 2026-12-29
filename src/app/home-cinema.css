@@ -18,11 +18,6 @@
   will-change: transform;
 }
 
-/* فاصله‌ی کلمات: هر کلمه inline-block است و فاصله‌ی متنی ساده بین‌شان جمع می‌شود */
-.fw-word + .fw-word {
-  margin-inline-start: 0.28em;
-}
-
 .fw-char {
   display: inline-block;
   overflow: hidden;
@@ -232,7 +227,11 @@
 
 .cinema-hero {
   position: relative;
-  min-height: max(680px, calc(100svh - 76px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - 80px);
+  padding-block: 108px 106px;
   overflow: hidden;
   isolation: isolate;
   background: #0A0A0A;
@@ -269,14 +268,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, 
-      rgba(10, 10, 10, 0.3) 0%, 
-      rgba(10, 10, 10, 0.6) 40%,
-      rgba(10, 10, 10, 0.85) 100%),
-    linear-gradient(90deg, 
-      rgba(10, 10, 10, 0.9) 0%, 
-      rgba(10, 10, 10, 0.4) 50%,
-      transparent 100%);
+    linear-gradient(180deg, #100e0c30 45%, #100e0ce6),
+    linear-gradient(90deg, #100e0c08 15%, #100e0cd9 53%, #100e0cf5);
 }
 
 .cinema-hero-veil {
@@ -314,15 +307,10 @@
 }
 
 .cinema-hero-copy {
-  position: absolute;
-  inset-inline-start: clamp(32px, 5vw, 96px);
-  inset-inline-end: auto;
-  top: 55%;
-  transform: translateY(-50%);
-  bottom: auto;
+  position: relative;
   z-index: 3;
-  width: min(52%, 680px);
-  margin-inline: 0;
+  width: min(52%, 720px);
+  margin-inline-start: clamp(32px, 5vw, 96px);
   text-align: right;
 }
 
@@ -357,9 +345,8 @@
 
 .cinema-hero-title {
   margin: 0;
-  max-width: 16ch;
   color: #FFFFFF;
-  font-size: clamp(3rem, 6.5vw, 6.2rem);
+  font-size: clamp(2.5rem, 5.25vw, 5.25rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -367,6 +354,7 @@
 }
 
 .cinema-hero-title-accent {
+  display: block;
   color: #FF6B35;
   text-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
 }
@@ -477,37 +465,58 @@
 
 @media (max-width: 720px) {
   .cinema-hero {
-    min-height: max(600px, 100svh);
+    justify-content: center;
+    padding: clamp(210px, 52vw, 290px) 20px 88px;
+  }
+
+  .cinema-hero-media {
+    inset: 0 0 auto;
+    height: clamp(300px, 75vw, 420px);
   }
 
   .cinema-hero-img {
-    object-position: 50% center;
-    filter: saturate(0.85) contrast(1.05) brightness(0.7);
+    object-position: 12% center;
   }
 
   .cinema-hero-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(10, 10, 10, 0.4) 0%,
-      rgba(10, 10, 10, 0.7) 50%,
-      rgba(10, 10, 10, 0.95) 100%
-    );
+    background:
+      linear-gradient(180deg, transparent 80px, #0a0a0a clamp(288px, 72vw, 403px)),
+      linear-gradient(90deg, transparent 25%, #0a0a0ae0);
   }
 
   .cinema-hero-copy {
-    inset-inline-start: 24px;
-    inset-inline-end: 24px;
-    top: auto;
-    bottom: 110px;
-    transform: none;
-    width: auto;
-    text-align: right;
+    width: 100%;
+    margin: 0;
   }
 
-  .cinema-hero-title,
+  .cinema-hero-title {
+    font-size: clamp(1.875rem, 9.5vw, 3rem);
+  }
+
+  .cinema-hero-kicker {
+    margin-bottom: 16px;
+    padding: 8px 14px;
+  }
+
   .cinema-hero-dek,
-  .cinema-hero-tagline {
-    margin-inline-start: 0;
+  .cinema-hero-tagline,
+  .cinema-hero-actions {
+    margin-top: 16px;
+  }
+
+  .cinema-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cinema-hero-actions .cinema-btn {
+    padding-inline: 8px;
+    min-height: 46px;
+  }
+
+  .cinema-hero-actions .cinema-btn-solid {
+    grid-column: 1 / -1;
   }
 
   .cinema-hero-letters {

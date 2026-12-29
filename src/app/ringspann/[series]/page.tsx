@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +22,7 @@ import {
   Tag,
 } from "@/components/ui";
 import { RINGSPANN_SERIES, getSeries } from "@/content/ringspann";
-import { SHOPS, SITE } from "@/content/site";
+import { SHOPS } from "@/content/site";
 import { anchorId, cn, num } from "@/lib/utils";
 import { PageTransition, SharedElement } from "@/components/page-transition";
 
@@ -45,12 +46,11 @@ export async function generateMetadata({
     series.maxTorqueNm,
   )} نیوتن‌متر و قطر شفت تا ${series.maxBoreMm} میلی‌متر. جدول مشخصات، ابعاد و راهنمای انتخاب.`;
 
-  return {
+  return pageMetadata({
     title,
     description,
-    alternates: { canonical: `/ringspann/${series.slug}` },
-    openGraph: { title, description, url: `${SITE.url}/ringspann/${series.slug}` },
-  };
+    path: `/ringspann/${series.slug}`,
+  });
 }
 
 export default async function SeriesPage({ params }: { params: Promise<Params> }) {
@@ -237,7 +237,7 @@ export default async function SeriesPage({ params }: { params: Promise<Params> }
             <SectionHeading
               kicker="جدول مشخصات"
               title={`سایزهای ${series.designation}`}
-              desc="روی هر کارت بروید تا نقشه‌ی ابعادی همان سایز را ببینید. ستون وزن در چند سایز عمداً خالی است؛ عددی که تأیید نکرده‌ایم نمایش نمی‌دهیم."
+              desc="برای دیدن نقشه، «نقشه‌ی ابعادی» را در کارت هر سایز باز کنید. ستون وزن در چند سایز عمداً خالی است؛ عددی که تأیید نکرده‌ایم نمایش نمی‌دهیم."
             />
 
             <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -245,17 +245,8 @@ export default async function SeriesPage({ params }: { params: Promise<Params> }
                 <Reveal key={size.designation} delay={index * 0.02}>
                   <div
                     id={anchorId(size.designation)}
-                    className="group relative h-full overflow-hidden border border-line bg-panel p-5 transition-colors hover:border-accent/50"
+                    className="h-full border border-line bg-panel p-5 target:border-accent target:ring-2 target:ring-accent/40"
                   >
-                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-base/92 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <DimensionDrawing
-                        bore={size.bore}
-                        outerDiameter={size.outerDiameter}
-                        width={size.width}
-                        className="h-full max-h-[260px] w-auto"
-                      />
-                    </div>
-
                     <div dir="ltr" className="text-[16px] font-semibold text-fg">
                       {size.designation}
                     </div>
@@ -279,6 +270,17 @@ export default async function SeriesPage({ params }: { params: Promise<Params> }
                         </div>
                       ))}
                     </dl>
+                    <details className="mt-4 border-t border-line">
+                      <summary className="cursor-pointer pt-3 pb-1 text-sm font-semibold text-fg">
+                        نقشه‌ی ابعادی
+                      </summary>
+                      <DimensionDrawing
+                        bore={size.bore}
+                        outerDiameter={size.outerDiameter}
+                        width={size.width}
+                        className="mx-auto max-h-[260px] w-full"
+                      />
+                    </details>
                   </div>
                 </Reveal>
               ))}

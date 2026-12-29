@@ -39,14 +39,14 @@ export const metadata: Metadata = {
     "بلبرینگ",
     "freewheel",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${SITE.url}/` },
   openGraph: {
     type: "website",
     locale: SITE.locale,
     siteName: "freewheel.ir",
     title: SITE.title,
     description: SITE.description,
-    url: SITE.url,
+    url: `${SITE.url}/`,
     // تصویر شاخص را `src/app/opengraph-image.tsx` می‌سازد؛ فایل jpg جدا لازم نیست.
   },
   twitter: {
@@ -72,13 +72,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "freewheel.ir",
-    url: SITE.url,
+    url: `${SITE.url}/`,
     inLanguage: "fa-IR",
     description: SITE.description,
     publisher: {
       "@type": "Organization",
       name: "freewheel.ir",
-      url: SITE.url,
+      url: `${SITE.url}/`,
       ...(contactPhone
         ? {
             contactPoint: {

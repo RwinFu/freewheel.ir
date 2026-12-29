@@ -117,7 +117,7 @@ export function CinematicHero() {
         </p>
 
         <h1 id="hero-title" className="cinema-hero-title">
-          <WordReveal text="آزاد در یک جهت،" mode="load" stagger={0.09} />
+          <WordReveal text="آزاد در یک جهت،" mode="load" stagger={0.09} />{" "}
           <span className="cinema-hero-title-accent">
             <WordReveal text="قفل در جهت دیگر." mode="load" stagger={0.09} />
           </span>

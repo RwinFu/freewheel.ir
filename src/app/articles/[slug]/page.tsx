@@ -1,3 +1,4 @@
+import { pageMetadata, pageUrl } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +8,7 @@ import { Reveal } from "@/components/motion";
 import { InquiryForm } from "@/components/inquiry-form";
 import { BuyNote, Breadcrumbs, Callout, Panel, RobotNote } from "@/components/ui";
 import { ARTICLES, getArticle } from "@/content/articles";
-import { SHOPS, SITE } from "@/content/site";
+import { SHOPS } from "@/content/site";
 import { jalaliDateToIso } from "@/lib/date";
 import { PageTransition, SharedText } from "@/components/page-transition";
 
@@ -28,18 +29,13 @@ export async function generateMetadata({
 
   const publishedIso = jalaliDateToIso(article.date);
 
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.dek,
-    alternates: { canonical: `/articles/${article.slug}` },
-    openGraph: {
-      type: "article",
-      title: article.title,
-      description: article.dek,
-      url: `${SITE.url}/articles/${article.slug}`,
-      ...(publishedIso ? { publishedTime: publishedIso } : {}),
-    },
-  };
+    path: `/articles/${article.slug}`,
+    article: true,
+    publishedTime: publishedIso ?? undefined,
+  });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<Params> }) {
@@ -60,7 +56,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
     ...(publishedIso
       ? { datePublished: publishedIso, dateModified: publishedIso }
       : {}),
-    mainEntityOfPage: `${SITE.url}/articles/${article.slug}`,
+    mainEntityOfPage: pageUrl(`/articles/${article.slug}`),
     author: { "@type": "Organization", name: "freewheel.ir" },
     publisher: { "@type": "Organization", name: "freewheel.ir" },
   };

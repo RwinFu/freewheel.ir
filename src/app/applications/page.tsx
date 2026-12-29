@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -29,12 +30,12 @@ const APPLICATION_CATEGORIES_COUNTED = withCounts(
   applicationCategory,
 );
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "کاربردهای فری‌ویل — نوار نقاله، نساجی، غذایی، بسته‌بندی، چاپ، معدن",
   description:
     "سناریوهای واقعی استفاده از فری‌ویل و کلچ یک‌سره در شش صنعت؛ با سری پیشنهادی RINGSPANN، پارامترهای کلیدی و حالت‌های خرابی.",
-  alternates: { canonical: "/applications" },
-};
+  path: "/applications",
+});
 
 export default function ApplicationsPage() {
   return (

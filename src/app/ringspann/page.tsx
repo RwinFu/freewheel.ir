@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,12 +35,12 @@ const SERIES_CATEGORIES_COUNTED = withCounts(
   seriesCategory,
 );
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "فری‌ویل RINGSPANN — سری FGR … R و سایر سری‌ها",
   description:
     "معرفی سری‌های فری‌ویل RINGSPANN: FGR … R تا ۶۸٬۰۰۰ نیوتن‌متر، سری‌های FZ، BM … R، FB، FRHN، FRHD، FKh، FXM، FXN و SF با مشخصات کاتالوگی و لینک دانلود دیتاشیت رسمی هر سری.",
-  alternates: { canonical: "/ringspann" },
-};
+  path: "/ringspann",
+});
 
 export default function RingspannPage() {
   return (

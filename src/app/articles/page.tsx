@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
@@ -7,12 +8,12 @@ import { BuyNote, Callout, SectionHeading } from "@/components/ui";
 import { ARTICLES } from "@/content/articles";
 import { PageTransition, SharedText } from "@/components/page-transition";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "مقالات فنی فری‌ویل — انتخاب، سایزبندی، نصب و روانکاری",
   description:
     "مقالات فنی فری‌ویل و کلچ یک‌سره: تفاوت سپراگ و رولری، راهنمای سایزبندی، مطالعه‌ی موردی سوختن فری‌ویل نوار نقاله‌ی نساجی، لیفت‌آف و نصب بک‌استاپ.",
-  alternates: { canonical: "/articles" },
-};
+  path: "/articles",
+});
 
 export default function ArticlesPage() {
   const [lead, ...rest] = ARTICLES;

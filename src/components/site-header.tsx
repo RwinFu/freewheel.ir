@@ -118,6 +118,8 @@ export function SiteHeader() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (event.defaultPrevented || (event.target instanceof HTMLInputElement &&
+          event.target.getAttribute("aria-expanded") === "true")) return;
         setOpen(false);
         menuButtonRef.current?.focus();
       }
@@ -194,6 +196,7 @@ export function SiteHeader() {
 
           <div
             id="mobile-navigation"
+            data-lenis-prevent
             hidden={!open}
             className="mobile-navigation"
           >

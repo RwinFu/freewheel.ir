@@ -4,7 +4,7 @@ export const SITE = {
   description:
     "مرجع فارسی فری‌ویل و کلاچ یک‌طرفه؛ آشنایی با سازوکار، کاربردهای صنعتی، خانواده‌های محصول، جدول ابعاد و راهنمای انتخاب دقیق.",
   locale: "fa_IR",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://freewheel.ir",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://freewheel.ir").replace(/\/+$/, ""),
 } as const;
 
 export const SHOPS = {

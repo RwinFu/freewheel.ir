@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -130,11 +130,14 @@ export function WordReveal({
   return (
     <Tag ref={ref as never} className={className}>
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} className="fw-word">
-          <span className="fw-word-inner" data-word-inner>
-            {word}
+        <Fragment key={`${word}-${index}`}>
+          {index > 0 && " "}
+          <span className="fw-word">
+            <span className="fw-word-inner" data-word-inner>
+              {word}
+            </span>
           </span>
-        </span>
+        </Fragment>
       ))}
     </Tag>
   );
