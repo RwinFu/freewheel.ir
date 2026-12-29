@@ -47,14 +47,17 @@ export function SmoothScroll() {
     document.fonts?.ready.then(refresh).catch(() => {});
 
     const onAnchorClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = (event.target as HTMLElement | null)?.closest?.("a");
       if (!target) return;
       const href = target.getAttribute("href");
       if (!href || !href.startsWith("#") || href.length < 2) return;
-      const destination = document.querySelector(href);
+      const destination = document.getElementById(href.slice(1));
       if (!destination) return;
       event.preventDefault();
-      lenis.scrollTo(destination as HTMLElement, { offset: -90 });
+      // Lenis already accounts for the header via scroll-padding-top.
+      if (location.hash !== href) history.pushState(null, "", href);
+      lenis.scrollTo(destination);
     };
 
     document.addEventListener("click", onAnchorClick);
