@@ -112,11 +112,13 @@ const SERIES_CATEGORY_BY_SLUG: Record<string, string> = {
   "bm-r": "sealed",
   fb: "sealed",
   frhn: "lever",
+  frhd: "lever",
   "fa-fav": "lever",
   fkh: "liftoff",
   fw: "liftoff",
+  fxm: "liftoff",
+  fxn: "liftoff",
   er: "sealed",
-  fxm: "basic",
 };
 
 /* ---------------- برندها: بر اساس شکل محصول و بازار ---------------- */

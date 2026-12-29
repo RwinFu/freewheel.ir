@@ -127,14 +127,14 @@ export async function main() {
       category: seriesCategory(s.slug),
     })),
     // شمارش‌ها باید با SERIES_CATEGORY_BY_SLUG در src/content/taxonomy.ts
-    // هم‌خوان باشند: basic=۳ (fgr-r, fz, fxm)، sealed=۳ (bm-r, fb, er)،
-    // lever=۲ (frhn, fa-fav)، liftoff=۲ (fkh, fw) — جمعاً ۱۰ سری.
+    // هم‌خوان باشند: basic=۲ (fgr-r, fz)، sealed=۳ (bm-r, fb, er)،
+    // lever=۳ (frhn, frhd, fa-fav)، liftoff=۴ (fkh, fw, fxm, fxn) — جمعاً ۱۲ سری.
     [
-      ["پایه و داخلی", 3],
+      ["پایه و داخلی", 2],
       ["کامل و آب‌بندی‌شده", 3],
-      ["بک‌استاپ با اهرم", 2],
-      ["دور آزاد بالا و لیفت‌آف", 2],
-      ["همه", 10],
+      ["بک‌استاپ با اهرم", 3],
+      ["دور آزاد بالا و لیفت‌آف", 4],
+      ["همه", 12],
     ],
   );
 
