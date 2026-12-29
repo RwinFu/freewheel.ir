@@ -115,9 +115,9 @@ const compactSprag: ProductImage = {
 
 const miniatureSprag: ProductImage = {
   src: fwMiniatureSprag,
-  alt: "فری‌ویل اسپراگ مینیاتوری برای گشتاورهای کوچک تا متوسط",
-  caption: "اسپراگ مینیاتوری",
-  sub: "کوچک‌ترین فری‌ویل اسپراگ RINGSPANN",
+  alt: "فری‌ویل اسپراگ یکپارچه FXM با لیفت‌آف X برای نصب روی وجه",
+  caption: "اسپراگ با لیفت‌آف X",
+  sub: "نصب روی وجه؛ بدون سایش در دور آزاد بالا",
 };
 
 export const SERIES_IMAGE: Record<string, ProductImage> = {

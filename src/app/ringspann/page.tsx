@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpLeft, MoveUpLeft } from "lucide-react";
+import { ArrowUpLeft, Download, MoveUpLeft } from "lucide-react";
 
 import {
   CategoryChips,
@@ -12,9 +12,10 @@ import {
 import { Reveal } from "@/components/motion";
 import { PageTransition, SharedElement } from "@/components/page-transition";
 import { PartSearch } from "@/components/part-search";
-import { BuyNote, Callout, Panel, SectionHeading, SpecTable } from "@/components/ui";
+import { BuyNote, Callout, DatasheetLink, Panel, SectionHeading, SpecTable } from "@/components/ui";
 import { SERIES_IMAGE } from "@/content/product-images";
 import {
+  RINGSPANN_DATASHEETS,
   RINGSPANN_OTHER_SERIES,
   RINGSPANN_SERIES,
 } from "@/content/ringspann";
@@ -36,7 +37,7 @@ const SERIES_CATEGORIES_COUNTED = withCounts(
 export const metadata: Metadata = {
   title: "فری‌ویل RINGSPANN — سری FGR … R و سایر سری‌ها",
   description:
-    "معرفی سری‌های فری‌ویل RINGSPANN: FGR … R از سایز ۱۲ تا ۱۵۰ میلی‌متر تا ۶۸٫۰۰۰ نیوتن‌متر، سری FZ، BM … R، FB، FRHN، FKh و FA/FAV با مشخصات کاتالوگی.",
+    "معرفی سری‌های فری‌ویل RINGSPANN: FGR … R تا ۶۸٬۰۰۰ نیوتن‌متر، سری‌های FZ، BM … R، FB، FRHN، FRHD، FKh، FXM، FXN و SF با مشخصات کاتالوگی و لینک دانلود دیتاشیت رسمی هر سری.",
   alternates: { canonical: "/ringspann" },
 };
 
@@ -86,6 +87,13 @@ export default function RingspannPage() {
               استعلام قیمت و خرید آنلاین
               <MoveUpLeft className="h-4 w-4 text-accent-soft" aria-hidden="true" />
             </a>
+            <a
+              href="#datasheets"
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-line-2 bg-panel px-5 py-3 text-[13px] text-fg-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+              دانلود دیتاشیت‌ها
+            </a>
           </div>
 
           <Reveal delay={0.15}>
@@ -95,15 +103,15 @@ export default function RingspannPage() {
                 <dd className="tnum mt-1 text-[24px] font-semibold">{RINGSPANN_SERIES.length}</dd>
               </div>
               <div>
-                <dt className="text-[11.5px] text-fg-dim">بیشترین گشتاور (FRHN)</dt>
+                <dt className="text-[11.5px] text-fg-dim">بیشترین گشتاور (FXM)</dt>
                 <dd className="tnum mt-1 text-[24px] font-semibold" dir="ltr">
-                  {num(503550)}
+                  {num(1230000)}
                 </dd>
               </div>
               <div>
-                <dt className="text-[11.5px] text-fg-dim">بیشترین قطر شفت (FRHN)</dt>
+                <dt className="text-[11.5px] text-fg-dim">بیشترین قطر سوراخ (FRHD)</dt>
                 <dd className="tnum mt-1 text-[24px] font-semibold" dir="ltr">
-                  320 mm
+                  533 mm
                 </dd>
               </div>
               <div>
@@ -251,12 +259,45 @@ export default function RingspannPage() {
                       </span>
                       <ArrowUpLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
+                    {series.datasheet ? (
+                      <div className="px-4 pb-4">
+                        <DatasheetLink
+                          href={series.datasheet.href}
+                          label={series.datasheet.label}
+                          className="w-full justify-center"
+                        />
+                      </div>
+                    ) : null}
                   </article>
                 </CategoryItem>
               );
             })}
           </div>
         </CategoryFilterProvider>
+      </section>
+
+      <section id="datasheets" className="scroll-mt-24 border-b border-line">
+        <div className="mx-auto max-w-[1240px] px-6 py-16">
+          <SectionHeading
+            kicker="دانلود دیتاشیت‌ها"
+            title="دیتاشیت رسمی RINGSPANN برای دانلود"
+            desc="فایل PDF دیتاشیت سازنده برای سری‌هایی که داریم؛ ابعاد، گشتاورهای مجاز در سرعت‌های مختلف و نکات مونتاژ داخل همین فایل‌هاست. مبنای سایزبندی نهایی را دیتاشیت بگیرید، نه جدول خلاصه‌ی این سایت."
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {RINGSPANN_DATASHEETS.map((sheet, index) => (
+              <Reveal key={sheet.href} delay={index * 0.03}>
+                <Panel className="flex h-full flex-col p-5">
+                  <div dir="ltr" className="text-start text-[15px] font-semibold text-fg">
+                    {sheet.designation}
+                  </div>
+                  <div className="mt-2 text-[13px] text-fg-muted">{sheet.title}</div>
+                  <p className="mt-2 flex-1 text-[12.5px] leading-6 text-fg-dim">{sheet.note}</p>
+                  <DatasheetLink href={sheet.href} label={sheet.label} className="mt-4 w-full justify-center" />
+                </Panel>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="border-y border-line bg-panel/40">
@@ -318,6 +359,9 @@ export default function RingspannPage() {
                 </div>
                 <div className="mt-2 text-[13px] text-fg-muted">{series.title}</div>
                 <p className="mt-2 text-[12.5px] leading-6 text-fg-dim">{series.note}</p>
+                {series.datasheet ? (
+                  <DatasheetLink href={series.datasheet.href} label={series.datasheet.label} className="mt-4 w-full justify-center" />
+                ) : null}
               </Panel>
             </Reveal>
           ))}

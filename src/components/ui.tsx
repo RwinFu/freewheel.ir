@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { MoveUpLeft } from "lucide-react";
+import { Download, FileText, MoveUpLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { SHOPS, SITE } from "@/content/site";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion";
 
@@ -160,6 +161,57 @@ export function RobotNote({ className }: { className?: string }) {
       >
         مشاوره‌ی پروژه‌ی نوار نقاله
         <MoveUpLeft className="h-4 w-4" />
+      </a>
+    </div>
+  );
+}
+
+/** لینک کوچک دانلود دیتاشیت PDF — برای کارت سری‌ها و فهرست‌ها */
+export function DatasheetLink({
+  href,
+  label = "دانلود دیتاشیت (PDF)",
+  className,
+}: {
+  href: string;
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <a href={asset(href)} download className={cn("fw-dl", className)}>
+      <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      {label}
+    </a>
+  );
+}
+
+/** کارت برجسته‌ی دانلود دیتاشیت رسمی سازنده — برای هروی صفحه‌ی سری */
+export function DatasheetCard({
+  href,
+  label = "دانلود دیتاشیت (PDF)",
+  title = "دیتاشیت رسمی RINGSPANN",
+  desc,
+  className,
+}: {
+  href: string;
+  label?: string;
+  title?: string;
+  desc?: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn("border border-line-2 bg-panel-2 px-6 py-5", className)}>
+      <div className="flex items-center gap-2.5 text-fg">
+        <FileText className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        <span className="text-[14px] font-semibold">{title}</span>
+      </div>
+      {desc ? <p className="mt-2 text-[13px] leading-7 text-fg-muted">{desc}</p> : null}
+      <a
+        href={asset(href)}
+        download
+        className="mt-4 inline-flex items-center gap-2 bg-accent px-4 py-2.5 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {label}
       </a>
     </div>
   );

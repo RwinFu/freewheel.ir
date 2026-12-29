@@ -12,6 +12,7 @@ import {
   BuyNote,
   Breadcrumbs,
   Callout,
+  DatasheetCard,
   Panel,
   RobotNote,
   SectionHeading,
@@ -146,6 +147,15 @@ export default async function SeriesPage({ params }: { params: Promise<Params> }
                     />
                   </div>
                 </Reveal>
+                {series.datasheet ? (
+                  <Reveal delay={0.2} className="mt-8 max-w-md">
+                    <DatasheetCard
+                      href={series.datasheet.href}
+                      label={series.datasheet.label}
+                      desc="ابعاد، گشتاورها و نکات مونتاژ این سری از دیتاشیت رسمی RINGSPANN است؛ مبنای سایزبندی نهایی را همین فایل بگیرید."
+                    />
+                  </Reveal>
+                ) : null}
               </div>
 
               <Reveal delay={0.1} y={0}>
@@ -380,7 +390,7 @@ export default async function SeriesPage({ params }: { params: Promise<Params> }
             <Reveal delay={0.05} className="mt-5">
               <InquiryForm source="series" partNumber={series.designation} compact />
             </Reveal>
-            {series.slug === "frhn" || series.slug === "fgr-r" ? (
+            {series.slug === "frhn" || series.slug === "frhd" || series.slug === "fgr-r" ? (
               <Reveal delay={0.1} className="mt-5">
                 <RobotNote />
               </Reveal>
