@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MoveUpLeft } from "lucide-react";
@@ -8,12 +9,12 @@ import { Callout, Panel, SectionHeading } from "@/components/ui";
 import { CONTACT, SHOPS } from "@/content/site";
 import { PageTransition } from "@/components/page-transition";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "تماس و استعلام سایز",
   description:
     "برای سایزبندی فری‌ویل و انتخاب سری RINGSPANN با ما تماس بگیرید. خرید و استعلام قیمت در فروشگاه آنلاین bearingonline.ir انجام می‌شود.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

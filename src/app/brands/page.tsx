@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,12 +29,12 @@ const BRAND_CATEGORIES_COUNTED = withCounts(
   brandCategory,
 );
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "برندهای فری‌ویل — RINGSPANN، INA، SKF، Stieber، Koyo، LUK، NIKO",
   description:
     "برندهایی که از آن‌ها فری‌ویل و کلچ یک‌سره تأمین می‌کنیم؛ با نکات انتخاب، محدوده‌ی سایز و راهنمای جایگزینی. RINGSPANN در صدر فهرست.",
-  alternates: { canonical: "/brands" },
-};
+  path: "/brands",
+});
 
 export default function BrandsPage() {
   const [ringspann] = BRANDS;

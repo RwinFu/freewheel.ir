@@ -82,22 +82,26 @@ export function PartSearch({
 
   useEffect(() => {
     // گزینه‌ی فعال در فهرست اسکرول‌دار همیشه دیده شود
-    if (active < 0) return;
+    if (!open || active < 0) return;
     document.getElementById(`${listId}-option-${active}`)?.scrollIntoView({ block: "nearest" });
-  }, [active, listId]);
+  }, [active, listId, open]);
 
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "ArrowDown") {
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+    } else if (event.key === "ArrowDown") {
       event.preventDefault();
       if (results.length > 0) {
         setOpen(true);
-        setActive((i) => (i + 1) % results.length);
+        setActive((i) => open ? (i + 1) % results.length : 0);
       }
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       if (results.length > 0) {
         setOpen(true);
-        setActive((i) => (i - 1 + results.length) % results.length);
+        setActive((i) => open ? (i - 1 + results.length) % results.length : results.length - 1);
       }
     } else if (event.key === "Enter") {
       // Enter = رفتن به گزینه‌ی فعال (پیش‌فرض اولین نتیجه)
@@ -130,7 +134,6 @@ export function PartSearch({
           setResults(found);
           setActive(found.length > 0 ? 0 : -1);
           setState("done");
-          setOpen(true);
           return;
         }
         const response = await fetch(`/api/search?q=${encodeURIComponent(term)}`, {
@@ -149,13 +152,11 @@ export function PartSearch({
           setActive(items.length > 0 ? 0 : -1);
           setState("done");
         }
-        setOpen(true);
       } catch {
         if (controller.signal.aborted) return;
         setResults([]);
         setActive(-1);
         setState("error");
-        setOpen(true);
       }
     }, short ? 0 : 260);
 
@@ -181,7 +182,13 @@ export function PartSearch({
   }, []);
 
   return (
-    <div ref={boxRef} className={className}>
+    <div
+      ref={boxRef}
+      className={className}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
       <div className={`flex items-center gap-2 border px-3 py-2 transition-colors ${t.box}`}>
         {/* ذره‌بین دیگر تزئینی نیست: کلیک = فوکوس/حرکت به اولین نتیجه */}
         <button
@@ -206,12 +213,20 @@ export function PartSearch({
           spellCheck={false}
           role="combobox"
           aria-expanded={open}
-          aria-controls={listId}
-          aria-activedescendant={active >= 0 ? `${listId}-option-${active}` : undefined}
+          aria-controls={open && results.length ? listId : undefined}
+          aria-activedescendant={open && active >= 0 ? `${listId}-option-${active}` : undefined}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            const value = event.target.value;
+            const ready = value.trim().length >= 2;
+            setQuery(value);
+            setResults([]);
+            setActive(-1);
+            setState(ready ? "loading" : "idle");
+            setOpen(ready);
+          }}
           onKeyDown={onInputKeyDown}
-          onFocus={() => results.length > 0 && setOpen(true)}
+          onFocus={() => query.trim().length >= 2 && setOpen(true)}
           placeholder="جست‌وجوی کد قطعه…"
           dir="ltr"
           className={`part-search-input tnum w-full bg-transparent text-[12.5px] outline-none ${t.input}`}
@@ -249,7 +264,9 @@ export function PartSearch({
 
       {open && query.trim().length >= 2 ? (
         <div className={`absolute inset-x-0 top-full z-50 mt-1.5 border ${t.drop}`}>
-          {state === "error" ? (
+          {state === "loading" ? (
+            <p className={`px-4 py-4 text-[13px] ${t.empty}`}>در حال جست‌وجو…</p>
+          ) : state === "error" ? (
             <p className={`px-4 py-4 text-[13px] leading-7 ${t.empty}`}>
               جست‌وجوی کاتالوگ فعلاً در دسترس نیست. کد قطعه را در{" "}
               <Link href="/ringspann" className={t.accent} onClick={onNavigate}>
@@ -266,7 +283,7 @@ export function PartSearch({
               .
             </p>
           ) : (
-            <ul role="listbox" id={listId} className="max-h-[320px] overflow-y-auto">
+            <ul data-lenis-prevent role="listbox" id={listId} className="max-h-[min(320px,45dvh)] overflow-y-auto overscroll-contain">
               {results.map((item, index) => (
                 <li
                   key={item.href}

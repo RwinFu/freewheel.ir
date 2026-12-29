@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, Film, Gauge, Sparkles } from "lucide-react";
@@ -8,12 +9,12 @@ import { PageTransition } from "@/components/page-transition";
 import { Panel, SectionHeading } from "@/components/ui";
 import { PLANT_FILMS, SPIN_FILM } from "@/content/media";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "فیلم و گیف فری‌ویل — چرخش آزاد، قفل و کاربردهای صنعتی",
   description:
     "ویدیوی کوتاه و گیف از سازوکار فری‌ویل و شش صنعتی که بیشترین کاربرد را دارد؛ همه از عکس‌های خودِ قطعه و خط تولید ساخته شده‌اند.",
-  alternates: { canonical: "/media" },
-};
+  path: "/media",
+});
 
 const SIZES = [
   { label: "قطعه — WebM", value: "۶۸۶ کیلوبایت", note: "VP9، سبک‌ترین" },

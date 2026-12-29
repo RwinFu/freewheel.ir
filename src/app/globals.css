@@ -1120,6 +1120,16 @@ html:not(.lenis) .reveal-item {
   width: 190px;
 }
 
+.part-search-input {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .mobile-catalog-search .part-search-input {
+    font-size: 16px;
+  }
+}
+
 .part-search-input:placeholder-shown {
   direction: rtl;
   text-align: right;

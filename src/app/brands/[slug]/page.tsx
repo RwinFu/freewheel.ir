@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,11 +31,11 @@ export async function generateMetadata({
   if (!brand) return { title: "برند پیدا نشد" };
 
   const title = `فری‌ویل ${brand.name}`;
-  return {
+  return pageMetadata({
     title,
     description: `${brand.tagline} — ${brand.country}. نکات انتخاب، سری‌ها و راهنمای جایگزینی فری‌ویل ${brand.name}.`,
-    alternates: { canonical: `/brands/${brand.slug}` },
-  };
+    path: `/brands/${brand.slug}`,
+  });
 }
 
 export default async function BrandPage({ params }: { params: Promise<Params> }) {

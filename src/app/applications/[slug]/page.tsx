@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -39,11 +40,11 @@ export async function generateMetadata({
   if (!application) return { title: "کاربرد پیدا نشد" };
 
   const title = `فری‌ویل در ${application.title}`;
-  return {
+  return pageMetadata({
     title,
     description: application.intro[0].slice(0, 180),
-    alternates: { canonical: `/applications/${application.slug}` },
-  };
+    path: `/applications/${application.slug}`,
+  });
 }
 
 export default async function ApplicationPage({ params }: { params: Promise<Params> }) {
