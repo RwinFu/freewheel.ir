@@ -46,8 +46,8 @@ export function createViewer(
     scene.add(l);
   }
   light(0xfff0da, 2.4, 6, 9, 4);
-  light(0x9addff, 3.8, -3, 4, -5);
-  light(0xd0e9ff, 1.6, 1, -4, 4);
+  light(0xffd4a0, 3.8, -3, 4, -5);
+  light(0xfff4e5, 1.6, 1, -4, 4);
   const drive = buildDrive();
   scene.add(drive.root);
   const raycaster = new T.Raycaster();
