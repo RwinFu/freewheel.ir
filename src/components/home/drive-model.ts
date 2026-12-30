@@ -35,14 +35,14 @@ function group(parent: T.Group, x = 0, y = 0, z = 0) {
 }
 
 export function buildDrive() {
-  const steel = material(0xc0ccd6, 0.9, 0.23);
-  const machined = material(0x758697, 0.93, 0.3);
-  const casing = material(0x385265, 0.62, 0.35);
-  const dark = material(0x202c38, 0.68, 0.34);
-  const black = material(0x0b121a, 0.36, 0.51);
-  const rubber = material(0x232e38, 0.17, 0.57);
-  const orange = material(0xff6008, 0.45, 0.26);
-  const brass = material(0xffb345, 0.78, 0.27);
+  const steel = material(0xd4d0c8, 0.9, 0.23);
+  const machined = material(0x948779, 0.93, 0.3);
+  const casing = material(0x50463b, 0.62, 0.35);
+  const dark = material(0x302923, 0.68, 0.34);
+  const black = material(0x161310, 0.36, 0.51);
+  const rubber = material(0x292624, 0.17, 0.57);
+  const orange = material(0xe85d04, 0.45, 0.26);
+  const brass = material(0xd4a854, 0.78, 0.27);
   const root = new T.Group();
   const parts = [-4.6, -2.23, -0.39, 1.52, 4.14].map((x, i) => {
     const part = group(root, x);
