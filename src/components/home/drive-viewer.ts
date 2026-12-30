@@ -89,7 +89,7 @@ export function createViewer(
     if (visible && !disposed && !frame) frame = requestAnimationFrame(draw);
   }
   function home(part: number | null) {
-    yaw = part === null ? 0.48 : 1.04;
+    yaw = part === null ? 0.48 : part === 4 ? 0.62 : 1.04;
     pitch = part === null ? 0.29 : 0.21;
     zoom = 1;
   }

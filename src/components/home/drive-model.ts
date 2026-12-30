@@ -1,3 +1,4 @@
+import { drumLagging } from "./drum-lagging";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -40,7 +41,7 @@ export function buildDrive() {
   const casing = material(0x50463b, 0.62, 0.35);
   const dark = material(0x302923, 0.68, 0.34);
   const black = material(0x161310, 0.36, 0.51);
-  const rubber = material(0x292624, 0.17, 0.57);
+  const rubber = material(0x242322, 0.05, 0.74);
   const orange = material(0xe85d04, 0.45, 0.26);
   const brass = material(0xd4a854, 0.78, 0.27);
   const root = new T.Group();
@@ -268,24 +269,36 @@ export function buildDrive() {
     );
   });
   ring(clutch, brass, -0.325, 0.932, 0.05, 0.64);
-  // Grooved pulley and lagged drum.
-  ring(drum, steel, 0, 0.245, 4.09);
-  ring(drum, dark, -1.36, 0.94, 0.46, 0.25);
-  for (let i = 0; i < 4; i++)
-    ring(drum, machined, -1.575 + i * 0.143, 1.08, 0.063, 0.87);
-  ring(drum, dark, 0.32, 1.17, 2.65, 0.245);
-  radial(52, 1.19, (y, z, a) =>
-    block(drum, rubber, 0.32, y, z, 2.56, 0.082, 0.124, 0.012, a),
-  );
-  for (const x of [-1.02, 1.66]) {
-    ring(drum, steel, x, 1.245, 0.105, 0.25);
-    ring(drum, orange, x, 1.252, 0.029, 1.22);
+  // Rubber-lagged steel pulley. The recessed webs and locking collars are
+  // mirrored at the two ends; the exposed journal carries a parallel key.
+  const rim = material(0x918579, 0.86, 0.37);
+  const web = material(0x493c30, 0.57, 0.45);
+  const axle = group(drum, 0);
+  ring(axle, steel, 0, 0.235, 3.98, 0.058);
+  ring(axle, dark, 0, 0.06, 3.82);
+  block(axle, machined, 1.79, 0.236, 0, 0.29, 0.052, 0.086, 0.009);
+  ring(axle, machined, 1.96, 0.237, 0.026, 0.067);
+  ring(drum, dark, 0, 1.149, 3.04, 1.02);
+  ring(drum, black, 0, 1.205, 2.96, 1.128, 0, 0, 88);
+  mesh(drum, drumLagging(2.94, 1.201), rubber, 0);
+  for (const sign of [-1, 1]) {
+    const end = group(drum);
+    if (sign < 0) end.rotation.y = Math.PI;
+    // A continuous steel lip, recessed end disc and a narrow weld bead.
+    ring(end, rim, 1.488, 1.17, 0.085, 1.018, 0, 0, 80);
+    ring(end, steel, 1.531, 1.148, 0.008, 1.124, 0, 0, 80);
+    ring(end, black, 1.455, 1.022, 0.093, 0.968);
+    ring(end, web, 1.38, 1.03, 0.15, 0.346);
+    ring(end, machined, 1.462, 0.986, 0.036, 0.946);
+    ring(end, dark, 1.461, 0.605, 0.038, 0.346);
+    ring(end, rim, 1.49, 0.562, 0.104, 0.313);
+    ring(end, steel, 1.54, 0.522, 0.047, 0.294);
+    ring(end, black, 1.566, 0.465, 0.023, 0.264);
+    ring(end, machined, 1.586, 0.443, 0.055, 0.244);
+    ring(end, steel, 1.621, 0.32, 0.052, 0.238);
+    bolts(end, 1.62, 0.382, 8, 0.044);
+    ring(end, dark, 1.65, 0.282, 0.026, 0.238);
   }
-  ring(drum, dark, 1.72, 1.077, 0.06, 0.24);
-  ring(drum, machined, 1.76, 0.97, 0.052, 0.56);
-  radial(8, 0.76, (y, z) => ring(drum, black, 1.79, 0.138, 0.027, 0, y, z, 24));
-  ring(drum, steel, 1.794, 0.52, 0.15, 0.25);
-  bolts(drum, 1.87, 0.392, 8, 0.056);
   root.traverse((obj) => {
     if (obj instanceof T.Group) batch(obj);
   });

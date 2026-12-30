@@ -1,12 +1,10 @@
 .drive {
-  --drive-line: rgb(212 184 138 / 26%);
-  --drive-ink: color-mix(in srgb, var(--color-accent) 64%, var(--color-fg));
   background: var(--color-base);
   color: var(--color-fg);
   padding: clamp(24px, 3vw, 48px) 0;
 }
 .drive-inner {
-  width: min(91%, 1240px);
+  width: var(--home-width);
   margin: auto;
 }
 .drive-heading,
@@ -34,7 +32,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--drive-ink);
+  color: var(--home-ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -45,7 +43,7 @@
   background: var(--color-accent);
 }
 .drive-heading h2 {
-  font-size: clamp(28px, 3vw, 42px);
+  font-size: var(--home-heading);
   font-weight: 700;
   line-height: 1.45;
 }
@@ -54,9 +52,9 @@
   font-size: 14px;
 }
 .drive-panel {
-  background: var(--color-ocean);
-  color: var(--color-accent-ink);
-  border-radius: 24px;
+  background: var(--color-panel);
+  color: var(--color-fg);
+  border-radius: var(--home-radius);
   overflow: hidden;
   box-shadow: 0 12px 36px rgb(46 28 10 / 12%), 0 0 0 1px var(--color-line);
   font-size: 14px;
@@ -89,7 +87,7 @@
   white-space: nowrap;
 }
 .drive button:hover {
-  background: rgb(245 234 216 / 12%);
+  background: var(--color-panel-2);
 }
 .drive :focus-visible {
   outline: 3px solid var(--color-accent-soft);
@@ -99,18 +97,18 @@
   padding: 14px 22px 4px;
 }
 .drive-switch {
-  border: 1px solid var(--drive-line);
-  background: rgb(0 0 0 / 24%);
+  border: 1px solid var(--color-line);
+  background: var(--color-base);
   padding: 3px;
   border-radius: 999px;
   gap: 3px;
 }
 .drive-switch button[aria-pressed="true"] {
-  background: var(--color-panel-2);
-  color: var(--color-fg);
+  background: var(--color-ocean);
+  color: var(--color-accent-ink);
 }
 .drive-tools button {
-  border: 1px solid var(--drive-line);
+  border: 1px solid var(--color-line);
   width: 44px;
   padding: 0;
 }
@@ -121,9 +119,10 @@
   position: relative;
   height: clamp(290px, min(30vw, 42svh), 480px);
   background:
-    linear-gradient(var(--color-ocean), transparent 21%, transparent 80%, var(--color-ocean)),
-    radial-gradient(rgb(232 213 176 / 14%) 0.9px, transparent 1px) center / 19px 19px,
-    radial-gradient(ellipse at 50% 54%, #554437, var(--color-ocean) 76%);
+    linear-gradient(var(--color-panel), transparent 22%, transparent 88%, var(--color-panel)),
+    radial-gradient(ellipse 52% 12% at 50% 86%, rgb(76 49 22 / 14%), transparent 87%),
+    radial-gradient(rgb(107 82 64 / 15%) 0.8px, transparent 1px) center / 20px 20px,
+    radial-gradient(ellipse at 50% 65%, var(--color-panel-2), var(--color-panel) 80%);
 }
 .drive-space canvas {
   display: block;
@@ -157,16 +156,17 @@
   background: var(--color-accent-soft);
 }
 .drive-lock {
-  border: 1px solid var(--drive-line);
+  border: 1px solid var(--color-line);
 }
 .drive-lock[aria-pressed="true"] {
-  background: #813510;
+  color: var(--color-accent-ink);
+  background: var(--home-ink);
   border-color: var(--color-accent-soft);
 }
 .drive-play label {
   margin-inline-start: auto;
   gap: 18px;
-  color: var(--color-panel-3);
+  color: var(--color-fg-muted);
 }
 .drive-play input {
   width: clamp(140px, 22vw, 320px);
@@ -177,13 +177,17 @@
 .drive-parts {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid var(--drive-line);
+  border-top: 1px solid var(--color-line);
   background: var(--color-ocean-light);
+  color: var(--color-panel);
 }
 .drive-parts button {
   border-radius: 0;
   min-height: 56px;
-  border-left: 1px solid var(--drive-line);
+  border-left: 1px solid rgb(212 184 138 / 26%);
+}
+.drive-parts button:hover {
+  background: rgb(245 234 216 / 12%);
 }
 .drive-parts span {
   font-size: 12px;
@@ -211,7 +215,7 @@
 }
 .drive-note button {
   border: 1px solid var(--color-line);
-  color: var(--drive-ink);
+  color: var(--home-ink);
 }
 .drive-note button:hover {
   background: var(--color-panel-2);
@@ -222,9 +226,6 @@
   font-size: 12px;
 }
 @media (max-width: 850px) {
-  .drive-inner {
-    width: 94%;
-  }
   .drive-heading {
     display: block;
   }
